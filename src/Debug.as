@@ -6,7 +6,7 @@ void RenderDebug() {
     CGameControlCameraFree@ Cam = GetFreeCamControls();
     CInputScriptPad@        Pad = GetPad();
 
-    if (UI::Begin(pluginTitle + "\\$888 (debug)", S_Debug, UI::WindowFlags::AlwaysAutoResize | UI::WindowFlags::NoFocusOnAppearing)) {
+    if (UI::Begin(PLUGIN_TITLE + "\\$888 (debug)", S_Debug, UI::WindowFlags::AlwaysAutoResize | UI::WindowFlags::NoFocusOnAppearing)) {
         auto App = cast<CTrackMania>(GetApp());
 
         const bool ss = (true
@@ -28,14 +28,14 @@ void RenderDebug() {
             UI::Text("\\$F80Changing these values is not recommended. You can break something!");
 
             UI::Separator();
-            Cam.m_Pitch                    = UI::SliderFloat ("m_Pitch",                    Cam.m_Pitch,                    -halfPi,   halfPi,   "%.6f");
+            Cam.m_Pitch                    = UI::SliderFloat ("m_Pitch",                    Cam.m_Pitch,                    -HALF_PI,  HALF_PI,  "%.6f");
             Cam.m_Yaw                      = UI::SliderFloat ("m_Yaw",                      Cam.m_Yaw,                      -Math::PI, Math::PI, "%.6f");
             UI::Separator();
             Cam.m_DisableMouseZ            = UI::Checkbox    ("m_DisableMouseZ",            Cam.m_DisableMouseZ);                                          // false
             Cam.m_Fov                      = UI::SliderFloat ("m_Fov",                      Cam.m_Fov,                      10.0f,     100.0f,   "%.6f");  // 75.0
             UI::Separator();
             Cam.m_UseForcedRoll            = UI::Checkbox    ("m_UseForcedRoll",            Cam.m_UseForcedRoll);                                          // false
-            Cam.m_ForcedRoll               = UI::SliderFloat ("m_ForcedRoll",               Cam.m_ForcedRoll,               0.0f,      twoPi,    "%.6f");  // 0.0
+            Cam.m_ForcedRoll               = UI::SliderFloat ("m_ForcedRoll",               Cam.m_ForcedRoll,               0.0f,      TWO_PI,   "%.6f");  // 0.0
             Cam.m_Roll                     = UI::SliderFloat ("m_Roll",                     Cam.m_Roll,                     -Math::PI, Math::PI, "%.6f");  // 0.0
             UI::Separator();
             Cam.m_FarZ                     = UI::SliderFloat ("m_FarZ",                     Cam.m_FarZ,                     0.0f,      50000.0f, "%.6f");  // 50000.0
@@ -48,7 +48,7 @@ void RenderDebug() {
             Cam.m_StartMoveSpeed           = UI::SliderFloat ("m_StartMoveSpeed",           Cam.m_StartMoveSpeed,           0.0f,      100.0f,   "%.6f");  // 1.0
             UI::Separator();
             Cam.m_RotateInertia            = UI::SliderFloat ("m_RotateInertia",            Cam.m_RotateInertia,            0.0f,      1.0f,     "%.6f");  // 0.0
-            Cam.m_RotateSpeed              = UI::SliderFloat ("m_RotateSpeed",              Cam.m_RotateSpeed,              0.0f,      twoPi,    "%.6f");  // pi/2
+            Cam.m_RotateSpeed              = UI::SliderFloat ("m_RotateSpeed",              Cam.m_RotateSpeed,              0.0f,      TWO_PI,   "%.6f");  // pi/2
             UI::Separator();
             Cam.m_TargetIsEnabled          = UI::Checkbox    ("m_TargetIsEnabled",          Cam.m_TargetIsEnabled);                                        // false
             Cam.m_TargetPos                = UI::SliderFloat3("m_TargetPos",                Cam.m_TargetPos,                0.1f,      2000.0f,  "%.6f");  // 0.0, 0.0, 0.0

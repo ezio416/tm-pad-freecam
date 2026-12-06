@@ -69,7 +69,7 @@ ControlAxis S_PanRight = ControlAxis::Right_Stick_X_Right;
 [SettingsTab icon="Gamepad" name="Binds"]
 void SettingsTab_Controls() {
     if (UI::Button("Reset to default (plugin)")) {
-        Meta::PluginSetting@[]@ settings = pluginMeta.GetSettings();
+        Meta::PluginSetting@[]@ settings = PLUGIN_META.GetSettings();
         for (uint i = 0; i < settings.Length; i++) {
             if (settings[i].Category == "Binds") {
                 settings[i].Reset();

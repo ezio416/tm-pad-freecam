@@ -1,9 +1,9 @@
-const float   halfPi      = Math::PI * 0.5f;
-const float   twoPi       = Math::PI * 2.0f;
-const string  pluginColor = "\\$F5F";
-const string  pluginIcon  = Icons::Gamepad;
-Meta::Plugin@ pluginMeta  = Meta::ExecutingPlugin();
-const string  pluginTitle = pluginColor + pluginIcon + "\\$G " + pluginMeta.Name;
+const float   HALF_PI      = Math::PI * 0.5f;
+const string  PLUGIN_COLOR = "\\$f5f";
+const string  PLUGIN_ICON  = Icons::Gamepad;
+Meta::Plugin@ PLUGIN_META  = Meta::ExecutingPlugin();
+const string  PLUGIN_TITLE = PLUGIN_COLOR + PLUGIN_ICON + "\\$g " + PLUGIN_META.Name;
+const float   TWO_PI       = Math::PI * 2.0f;
 
 void Main() {
     versionSafe = GameVersionSafe();
@@ -55,7 +55,7 @@ void Main() {
         }
 
         if (S_ClampPitch) {
-            Cam.m_Pitch = Math::Clamp(Cam.m_Pitch, -halfPi, halfPi);
+            Cam.m_Pitch = Math::Clamp(Cam.m_Pitch, -HALF_PI, HALF_PI);
         }
 
         const float panSpeed = S_PanMultiplier / App.Viewport.AverageFps;
@@ -99,15 +99,15 @@ void Main() {
         if (moveLeft > S_Deadzone) {
             const float factor = moveLeft * moveSpeed;
 
-            Cam.m_FreeVal_Loc_Translation.x -= factor * Math::Sin(Cam.m_Yaw - halfPi);
-            Cam.m_FreeVal_Loc_Translation.z -= factor * Math::Cos(Cam.m_Yaw - halfPi);
+            Cam.m_FreeVal_Loc_Translation.x -= factor * Math::Sin(Cam.m_Yaw - HALF_PI);
+            Cam.m_FreeVal_Loc_Translation.z -= factor * Math::Cos(Cam.m_Yaw - HALF_PI);
         }
 
         if (moveRight > S_Deadzone) {
             const float factor = moveRight * moveSpeed;
 
-            Cam.m_FreeVal_Loc_Translation.x += factor * Math::Sin(Cam.m_Yaw - halfPi);
-            Cam.m_FreeVal_Loc_Translation.z += factor * Math::Cos(Cam.m_Yaw - halfPi);
+            Cam.m_FreeVal_Loc_Translation.x += factor * Math::Sin(Cam.m_Yaw - HALF_PI);
+            Cam.m_FreeVal_Loc_Translation.z += factor * Math::Cos(Cam.m_Yaw - HALF_PI);
         }
 
         const float cosPitch = Math::Cos(Cam.m_Pitch);
