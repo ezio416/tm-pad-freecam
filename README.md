@@ -13,6 +13,7 @@ The left stick is used to move as you normally would with the keyboard (forward/
 
 There are configuration options such as swapping controls, setting a deadzone, setting the max speed, etc. with more coming in future updates.
 
-### Note: The Summer 2025 update added this functionality into the vanilla game. However, if you don't like the way it works, you can use this plugin to override its behavior.
+> ### Vanilla Controls
+> The Summer 2025 update added this functionality into the vanilla game. However, if you don't like the way it works, you can use this plugin to override its behavior.
 
 ![image](images/pad-freecam.png)
