@@ -90,6 +90,7 @@ CInputScriptPad@ GetPad() {
         return null;
     }
 
+    CInputScriptPad@ Recent;
     for (uint i = 0; i < App.InputPort.Script_Pads.Length; i++) {
         CInputScriptPad@ Pad = App.InputPort.Script_Pads[i];
         if (false
@@ -100,10 +101,15 @@ CInputScriptPad@ GetPad() {
             continue;
         }
 
-        return Pad;
+        if (false
+            or Recent is null
+            or Pad.IdleDuration < Recent.IdleDuration
+        ) {
+            @Recent = Pad;
+        }
     }
 
-    return null;
+    return Recent;
 }
 
 void ToggleVanillaControls(const bool b) {
