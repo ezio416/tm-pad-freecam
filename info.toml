@@ -3,3 +3,6 @@ name = "Pad FreeCam"
 author = "Ezio"
 category = "Camera"
 version = "1.3.0"
+
+[script]
+optional_dependencies = [ "CurrentEffects" ]

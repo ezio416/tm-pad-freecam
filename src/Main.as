@@ -6,14 +6,26 @@ const string  PLUGIN_TITLE = PLUGIN_COLOR + PLUGIN_ICON + "\\$g " + PLUGIN_META.
 const float   TWO_PI       = Math::PI * 2.0f;
 
 void Main() {
-    versionSafe = GameVersionSafe();
+    Safety::Check();
+
+    if (S_OverrideVersion.Length > 0) {
+        if (S_OverrideVersion == GetApp().SystemPlatform.ExeVersion) {
+            Safety::runAnyway = true;
+        } else {
+            S_OverrideVersion = "";
+        }
+    }
+
+    if (!Safety::ShouldRun()) {
+        Safety::NotifyUnsafe();
+    }
+
     if (true
         and S_Enabled
-        and versionSafe
+        and Safety::ShouldRun()
     ) {
         ToggleVanillaControls(false);
     }
-    S_OverrideCheck = false;
 
     CGameControlCameraFree@ Cam;
     CInputScriptPad@ Pad;
@@ -149,17 +161,13 @@ void OnDisabled() {
 void OnEnabled() {
     if (true
         and S_Enabled
-        and versionSafe
+        and Safety::safe
     ) {
         ToggleVanillaControls(false);
     }
 }
 
 void OnSettingsChanged() {
-    if (S_OverrideCheck) {
-        versionSafe = true;
-    }
-
     ToggleVanillaControls(!S_Enabled);
 }
 
@@ -169,9 +177,10 @@ void Render() {
 
 void RenderMenu() {
     if (UI::MenuItem(
-        pluginTitle + (versionSafe ? "" : "\\$AAA (disabled" + (checkingApi ? ", checking..." : "") + ")"), "",
+        PLUGIN_TITLE + (Safety::ShouldRun() ? "" : "\\$aaa (disabled)"),
+        "",
         S_Enabled,
-        versionSafe
+        Safety::ShouldRun()
     )) {
         S_Enabled = !S_Enabled;
         ToggleVanillaControls(!S_Enabled);
