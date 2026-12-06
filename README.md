@@ -16,4 +16,7 @@ There are configuration options such as swapping controls, setting a deadzone, s
 > ### Vanilla Controls
 > The Summer 2025 update added this functionality into the vanilla game. However, if you don't like the way it works, you can use this plugin to override its behavior.
 
+> ### Regarding Future Updates
+> Unless other features are added, this plugin will not be updated to support any future game updates. Install the optional dependency plugin [Current Effects](https://openplanet.dev/plugin/currenteffects) for continued support.
+
 ![image](images/pad-freecam.png)
